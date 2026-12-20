@@ -1,0 +1,28 @@
+{
+  "serverInfo": {"name": "weather", "version": "1.0.0"},
+  "tools": [
+    {
+      "name": "get_forecast",
+      "description": "Return the weather forecast for a location.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "location": {"type": "string", "description": "City name or postal code."},
+          "days": {"type": "integer", "description": "Number of days, 1 to 7."}
+        },
+        "required": ["location"]
+      },
+      "annotations": {"readOnlyHint": true, "openWorldHint": true}
+    },
+    {
+      "name": "list_stations",
+      "description": "List weather stations near a location.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"location": {"type": "string"}},
+        "required": ["location"]
+      },
+      "annotations": {"readOnlyHint": true}
+    }
+  ]
+}

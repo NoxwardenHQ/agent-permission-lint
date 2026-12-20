@@ -1,0 +1,30 @@
+{
+  // VS Code workspace configuration (JSON with comments)
+  "inputs": [],
+  "servers": {
+    "journal": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/example/journal-mcp", "journal-mcp"],
+      "envFile": "${workspaceFolder}/.env",
+    },
+    "notes": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./tools/notes/server.js"]
+    },
+    "notes": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["./tools/notes-v2/server.js"]
+    },
+    "supabase": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@supabase/mcp-server-supabase@0.5.5"],
+      "env": {
+        "SUPABASE_SERVICE_ROLE_KEY": "${input:supabase-key}"
+      }
+    },
+  },
+}

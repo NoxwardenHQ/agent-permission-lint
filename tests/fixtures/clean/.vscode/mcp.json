@@ -1,0 +1,21 @@
+{
+  // Secrets are requested at start-up and kept in VS Code secret storage.
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "tracker-key",
+      "description": "Issue tracker API key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "tracker": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "example-tracker-mcp@3.0.1", "--read-only"],
+      "env": {
+        "TRACKER_API_KEY": "${input:tracker-key}"
+      }
+    },
+  },
+}

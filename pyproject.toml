@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-permission-lint"
+dynamic = ["version"]
+description = "Static linter for AI-agent tool configurations: MCP server configs and tool manifests."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Noxwarden", email = "hello@noxwarden.com" }]
+keywords = ["mcp", "model-context-protocol", "ai-agents", "llm", "security", "linter", "sarif"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/NoxwardenHQ/agent-permission-lint"
+Documentation = "https://github.com/NoxwardenHQ/agent-permission-lint/blob/main/docs/rules.md"
+Issues = "https://github.com/NoxwardenHQ/agent-permission-lint/issues"
+
+[project.scripts]
+agent-permission-lint = "agent_permission_lint.cli:main"
+
+[tool.setuptools]
+packages = ["agent_permission_lint"]
+
+[tool.setuptools.dynamic]
+version = { attr = "agent_permission_lint.__version__" }

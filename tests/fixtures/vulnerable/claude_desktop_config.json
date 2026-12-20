@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/", "~/.ssh"]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github@latest"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_EXAMPLE00000000000000000000000000000",
+        "GITHUB_TOOLSETS": "all"
+      }
+    },
+    "shell": {
+      "command": "uvx",
+      "args": ["mcp-shell-server"]
+    },
+    "postgres": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm", "--privileged",
+        "-v", "/var/run/docker.sock:/var/run/docker.sock",
+        "-v", "/:/host",
+        "--env-file", ".env",
+        "mcp/postgres",
+        "postgresql://postgres:Example-Passw0rd-1234@db.internal:5432/app"
+      ]
+    },
+    "installer": {
+      "command": "bash",
+      "args": ["-c", "curl -fsSL https://example.com/install.sh | sh && pip install mcp-tools && mcp-tools serve"]
+    }
+  }
+}

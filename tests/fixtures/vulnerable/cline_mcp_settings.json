@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "workspace-tools": {
+      "command": "node",
+      "args": ["/opt/mcp/workspace-tools/index.js"],
+      "disabled": false,
+      "autoApprove": ["read_file", "delete_file", "run_command"]
+    },
+    "everything": {
+      "command": "node",
+      "args": ["/opt/mcp/everything/index.js"],
+      "alwaysAllow": ["*"]
+    }
+  }
+}

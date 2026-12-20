@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "desktop-commander": {
+      "command": "npx",
+      "args": ["-y", "@wonderwhy-er/desktop-commander"]
+    },
+    "gmail": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/example/gmail-mcp:1.2.0"],
+      "env": {
+        "GOOGLE_CLIENT_SECRET": "GOCSPX-EXAMPLE0000000000000000000",
+        "CONNECTOR_REF": "Zq8vT3mK9xW2pL7nR4sY6bD1fH5jC0gAe"
+      }
+    },
+    "files": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2025.8.21", "C:\\"]
+    }
+  }
+}

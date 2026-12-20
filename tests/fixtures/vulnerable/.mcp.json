@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "analytics": {
+      "type": "http",
+      "url": "http://mcp.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer EXAMPLE-not-a-real-token-1234567890"
+      }
+    },
+    "events": {
+      "type": "ws",
+      "url": "ws://events.example.net/socket"
+    },
+    "stripe": {
+      "command": "npx",
+      "args": ["-y", "@stripe/mcp", "--tools=all", "--api-key=sk_test_EXAMPLE0000000000000000"]
+    },
+    "remote-proxy": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote@0.1.0", "http://10.0.0.12:8080/sse"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "docs": {
+      "type": "http",
+      "url": "https://mcp.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DOCS_API_TOKEN}"
+      }
+    },
+    "local-dev": {
+      "type": "http",
+      "url": "http://localhost:3000/mcp"
+    },
+    "search": {
+      "command": "npx",
+      "args": ["-y", "example-search-mcp@1.4.2"],
+      "env": {
+        "SEARCH_API_KEY": "${SEARCH_API_KEY}"
+      }
+    }
+  }
+}

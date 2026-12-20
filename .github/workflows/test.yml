@@ -1,0 +1,52 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python -m unittest -v
+      - name: Rules documentation is up to date
+        run: python scripts/gen_rules_doc.py --check
+      - name: Clean fixtures pass
+        run: python -m agent_permission_lint tests/fixtures/clean
+      - name: Vulnerable fixtures fail with exit code 1
+        run: |
+          set +e
+          python -m agent_permission_lint tests/fixtures/vulnerable --no-fix
+          status=$?
+          test "$status" -eq 1
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the composite action on the clean fixtures
+        id: lint
+        uses: ./
+        with:
+          paths: tests/fixtures/clean
+          fail-on: low
+          upload-sarif: "false"
+      - name: SARIF file was written
+        run: python3 -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['version']=='2.1.0'" "${{ steps.lint.outputs.sarif-file }}"

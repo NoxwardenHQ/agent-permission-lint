@@ -1,0 +1,9 @@
+{
+  "theme": "Default",
+  "mcpServers": {
+    "deploy": {
+      "httpUrl": "https://deploy.example.com/mcp",
+      "trust": true
+    }
+  }
+}

@@ -1,0 +1,88 @@
+name: agent-permission-lint
+description: >-
+  Static linter for AI-agent tool configurations (MCP server configs and tool
+  manifests). Reports excessive agency and supply-chain risks and uploads the
+  results to GitHub code scanning as SARIF.
+author: Noxwarden
+branding:
+  icon: shield
+  color: gray-dark
+
+inputs:
+  paths:
+    description: Space-separated files or directories to scan. Directories are walked for known file names.
+    required: false
+    default: "."
+  fail-on:
+    description: Fail the step if a finding of this severity or higher exists (low, medium, high or none).
+    required: false
+    default: high
+  ignore:
+    description: Comma-separated rule IDs to skip, for example APL002,APL014.
+    required: false
+    default: ""
+  sarif-file:
+    description: Path of the SARIF file to write.
+    required: false
+    default: agent-permission-lint.sarif
+  upload-sarif:
+    description: Upload the SARIF file to GitHub code scanning (requires security-events write permission).
+    required: false
+    default: "true"
+  category:
+    description: Code scanning category for the upload, used to distinguish several analyses of one commit.
+    required: false
+    default: agent-permission-lint
+
+outputs:
+  sarif-file:
+    description: Path of the SARIF file that was written.
+    value: ${{ steps.scan.outputs.sarif-file }}
+
+runs:
+  using: composite
+  steps:
+    - name: Scan agent configurations
+      id: scan
+      shell: bash
+      env:
+        APL_PATHS: ${{ inputs.paths }}
+        APL_IGNORE: ${{ inputs.ignore }}
+        APL_SARIF: ${{ inputs.sarif-file }}
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        set -u
+        command -v python3 >/dev/null || { echo "::error::python3 (3.10 or later) is required on the runner"; exit 2; }
+        read -r -a paths <<< "$APL_PATHS"
+        if [ "${#paths[@]}" -eq 0 ]; then paths=(.); fi
+        extra=()
+        if [ -n "$APL_IGNORE" ]; then extra+=(--ignore "$APL_IGNORE"); fi
+        status=0
+        python3 -m agent_permission_lint "${paths[@]}" ${extra[@]+"${extra[@]}"} --format sarif --fail-on none --output "$APL_SARIF" || status=$?
+        if [ "$status" -ne 0 ]; then
+          echo "::error::agent-permission-lint could not read or parse every input (exit $status)"
+        fi
+        echo "sarif-file=$APL_SARIF" >> "$GITHUB_OUTPUT"
+        exit 0
+
+    - name: Upload SARIF to code scanning
+      if: ${{ inputs.upload-sarif == 'true' }}
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+      with:
+        sarif_file: ${{ steps.scan.outputs.sarif-file }}
+        category: ${{ inputs.category }}
+
+    - name: Report findings
+      shell: bash
+      env:
+        APL_PATHS: ${{ inputs.paths }}
+        APL_IGNORE: ${{ inputs.ignore }}
+        APL_FAIL_ON: ${{ inputs.fail-on }}
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        set -u
+        read -r -a paths <<< "$APL_PATHS"
+        if [ "${#paths[@]}" -eq 0 ]; then paths=(.); fi
+        extra=()
+        if [ -n "$APL_IGNORE" ]; then extra+=(--ignore "$APL_IGNORE"); fi
+        python3 -m agent_permission_lint "${paths[@]}" ${extra[@]+"${extra[@]}"} --format text --fail-on "$APL_FAIL_ON"

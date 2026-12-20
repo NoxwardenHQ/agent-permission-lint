@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2025.8.21", "/srv/projects/demo"]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch==2025.4.7"]
+    },
+    "time": {
+      "command": "docker",
+      "args": [
+        "run", "-i", "--rm",
+        "mcp/time@sha256:0f9a1c3a86d5b4e2b0c7d1e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4"
+      ]
+    }
+  }
+}

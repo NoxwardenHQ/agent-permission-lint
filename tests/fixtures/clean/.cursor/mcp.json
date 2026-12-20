@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "wiki": {
+      "url": "https://wiki.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:WIKI_TOKEN}"
+      }
+    }
+  }
+}
