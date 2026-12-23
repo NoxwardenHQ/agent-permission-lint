@@ -1,0 +1,503 @@
+{
+ "collected": 2085,
+ "excluded": {
+  "unparseable": 36
+ },
+ "sampling": {
+  "claude-code": {
+   "total": 100736,
+   "returned": 600,
+   "wrong_path": 125,
+   "test_or_example": 21,
+   "repeat_repo": 16,
+   "duplicate": 34,
+   "kept": 404
+  },
+  "cursor": {
+   "total": 7856,
+   "returned": 600,
+   "wrong_path": 62,
+   "test_or_example": 0,
+   "repeat_repo": 42,
+   "duplicate": 51,
+   "kept": 445
+  },
+  "vscode": {
+   "total": 17072,
+   "returned": 600,
+   "wrong_path": 42,
+   "test_or_example": 0,
+   "repeat_repo": 23,
+   "duplicate": 82,
+   "kept": 453
+  },
+  "claude-desktop": {
+   "total": 4136,
+   "returned": 600,
+   "wrong_path": 48,
+   "test_or_example": 180,
+   "repeat_repo": 28,
+   "duplicate": 18,
+   "kept": 326
+  },
+  "gemini-cli": {
+   "total": 2812,
+   "returned": 600,
+   "wrong_path": 68,
+   "test_or_example": 0,
+   "repeat_repo": 10,
+   "duplicate": 65,
+   "kept": 457
+  }
+ },
+ "all": {
+  "files": 2049,
+  "servers": 3319,
+  "any": {
+   "files": 832,
+   "percent": 40.6
+  },
+  "high": {
+   "files": 202,
+   "percent": 9.9
+  },
+  "rules": {
+   "APL001": {
+    "files": 135,
+    "percent": 6.6,
+    "rule": "Plaintext secret in configuration",
+    "severity": "high"
+   },
+   "APL002": {
+    "files": 8,
+    "percent": 0.4,
+    "rule": "High-entropy literal that may be a secret",
+    "severity": "medium"
+   },
+   "APL003": {
+    "files": 708,
+    "percent": 34.6,
+    "rule": "Server package or image is not pinned",
+    "severity": "medium"
+   },
+   "APL004": {
+    "files": 9,
+    "percent": 0.4,
+    "rule": "Container image pinned by tag only",
+    "severity": "low"
+   },
+   "APL006": {
+    "files": 13,
+    "percent": 0.6,
+    "rule": "Remote server reached over an unencrypted connection",
+    "severity": "high"
+   },
+   "APL007": {
+    "files": 6,
+    "percent": 0.3,
+    "rule": "Server is granted the filesystem root, a home directory or a whole drive",
+    "severity": "high"
+   },
+   "APL008": {
+    "files": 19,
+    "percent": 0.9,
+    "rule": "Shell or arbitrary command execution is exposed to the agent",
+    "severity": "high"
+   },
+   "APL009": {
+    "files": 4,
+    "percent": 0.2,
+    "rule": "Container runs with host-level privileges",
+    "severity": "high"
+   },
+   "APL010": {
+    "files": 36,
+    "percent": 1.8,
+    "rule": "Tool performs destructive, financial or outbound actions",
+    "severity": "medium"
+   },
+   "APL011": {
+    "files": 34,
+    "percent": 1.7,
+    "rule": "Human approval is disabled for high-impact tools",
+    "severity": "high"
+   },
+   "APL015": {
+    "files": 4,
+    "percent": 0.2,
+    "rule": "Tool or server name collision or shadowing",
+    "severity": "medium"
+   },
+   "APL016": {
+    "files": 22,
+    "percent": 1.1,
+    "rule": "Whole environment or broad credentials passed to a server",
+    "severity": "medium"
+   }
+  }
+ },
+ "by_client": {
+  "claude-code": {
+   "files": 401,
+   "servers": 620,
+   "any": {
+    "files": 129,
+    "percent": 32.2
+   },
+   "high": {
+    "files": 15,
+    "percent": 3.7
+   },
+   "rules": {
+    "APL001": {
+     "files": 14,
+     "percent": 3.5,
+     "rule": "Plaintext secret in configuration",
+     "severity": "high"
+    },
+    "APL002": {
+     "files": 1,
+     "percent": 0.2,
+     "rule": "High-entropy literal that may be a secret",
+     "severity": "medium"
+    },
+    "APL003": {
+     "files": 113,
+     "percent": 28.2,
+     "rule": "Server package or image is not pinned",
+     "severity": "medium"
+    },
+    "APL004": {
+     "files": 2,
+     "percent": 0.5,
+     "rule": "Container image pinned by tag only",
+     "severity": "low"
+    },
+    "APL006": {
+     "files": 1,
+     "percent": 0.2,
+     "rule": "Remote server reached over an unencrypted connection",
+     "severity": "high"
+    },
+    "APL008": {
+     "files": 1,
+     "percent": 0.2,
+     "rule": "Shell or arbitrary command execution is exposed to the agent",
+     "severity": "high"
+    },
+    "APL010": {
+     "files": 10,
+     "percent": 2.5,
+     "rule": "Tool performs destructive, financial or outbound actions",
+     "severity": "medium"
+    },
+    "APL016": {
+     "files": 2,
+     "percent": 0.5,
+     "rule": "Whole environment or broad credentials passed to a server",
+     "severity": "medium"
+    }
+   }
+  },
+  "claude-desktop": {
+   "files": 320,
+   "servers": 541,
+   "any": {
+    "files": 111,
+    "percent": 34.7
+   },
+   "high": {
+    "files": 46,
+    "percent": 14.4
+   },
+   "rules": {
+    "APL001": {
+     "files": 29,
+     "percent": 9.1,
+     "rule": "Plaintext secret in configuration",
+     "severity": "high"
+    },
+    "APL002": {
+     "files": 2,
+     "percent": 0.6,
+     "rule": "High-entropy literal that may be a secret",
+     "severity": "medium"
+    },
+    "APL003": {
+     "files": 77,
+     "percent": 24.1,
+     "rule": "Server package or image is not pinned",
+     "severity": "medium"
+    },
+    "APL004": {
+     "files": 1,
+     "percent": 0.3,
+     "rule": "Container image pinned by tag only",
+     "severity": "low"
+    },
+    "APL006": {
+     "files": 4,
+     "percent": 1.2,
+     "rule": "Remote server reached over an unencrypted connection",
+     "severity": "high"
+    },
+    "APL007": {
+     "files": 3,
+     "percent": 0.9,
+     "rule": "Server is granted the filesystem root, a home directory or a whole drive",
+     "severity": "high"
+    },
+    "APL008": {
+     "files": 11,
+     "percent": 3.4,
+     "rule": "Shell or arbitrary command execution is exposed to the agent",
+     "severity": "high"
+    },
+    "APL009": {
+     "files": 3,
+     "percent": 0.9,
+     "rule": "Container runs with host-level privileges",
+     "severity": "high"
+    },
+    "APL010": {
+     "files": 10,
+     "percent": 3.1,
+     "rule": "Tool performs destructive, financial or outbound actions",
+     "severity": "medium"
+    },
+    "APL015": {
+     "files": 2,
+     "percent": 0.6,
+     "rule": "Tool or server name collision or shadowing",
+     "severity": "medium"
+    },
+    "APL016": {
+     "files": 3,
+     "percent": 0.9,
+     "rule": "Whole environment or broad credentials passed to a server",
+     "severity": "medium"
+    }
+   }
+  },
+  "cursor": {
+   "files": 441,
+   "servers": 700,
+   "any": {
+    "files": 181,
+    "percent": 41.0
+   },
+   "high": {
+    "files": 50,
+    "percent": 11.3
+   },
+   "rules": {
+    "APL001": {
+     "files": 44,
+     "percent": 10.0,
+     "rule": "Plaintext secret in configuration",
+     "severity": "high"
+    },
+    "APL002": {
+     "files": 2,
+     "percent": 0.5,
+     "rule": "High-entropy literal that may be a secret",
+     "severity": "medium"
+    },
+    "APL003": {
+     "files": 158,
+     "percent": 35.8,
+     "rule": "Server package or image is not pinned",
+     "severity": "medium"
+    },
+    "APL004": {
+     "files": 1,
+     "percent": 0.2,
+     "rule": "Container image pinned by tag only",
+     "severity": "low"
+    },
+    "APL006": {
+     "files": 3,
+     "percent": 0.7,
+     "rule": "Remote server reached over an unencrypted connection",
+     "severity": "high"
+    },
+    "APL007": {
+     "files": 1,
+     "percent": 0.2,
+     "rule": "Server is granted the filesystem root, a home directory or a whole drive",
+     "severity": "high"
+    },
+    "APL008": {
+     "files": 1,
+     "percent": 0.2,
+     "rule": "Shell or arbitrary command execution is exposed to the agent",
+     "severity": "high"
+    },
+    "APL009": {
+     "files": 1,
+     "percent": 0.2,
+     "rule": "Container runs with host-level privileges",
+     "severity": "high"
+    },
+    "APL010": {
+     "files": 10,
+     "percent": 2.3,
+     "rule": "Tool performs destructive, financial or outbound actions",
+     "severity": "medium"
+    },
+    "APL011": {
+     "files": 1,
+     "percent": 0.2,
+     "rule": "Human approval is disabled for high-impact tools",
+     "severity": "high"
+    },
+    "APL016": {
+     "files": 8,
+     "percent": 1.8,
+     "rule": "Whole environment or broad credentials passed to a server",
+     "severity": "medium"
+    }
+   }
+  },
+  "gemini-cli": {
+   "files": 441,
+   "servers": 705,
+   "any": {
+    "files": 218,
+    "percent": 49.4
+   },
+   "high": {
+    "files": 70,
+    "percent": 15.9
+   },
+   "rules": {
+    "APL001": {
+     "files": 34,
+     "percent": 7.7,
+     "rule": "Plaintext secret in configuration",
+     "severity": "high"
+    },
+    "APL002": {
+     "files": 1,
+     "percent": 0.2,
+     "rule": "High-entropy literal that may be a secret",
+     "severity": "medium"
+    },
+    "APL003": {
+     "files": 182,
+     "percent": 41.3,
+     "rule": "Server package or image is not pinned",
+     "severity": "medium"
+    },
+    "APL006": {
+     "files": 2,
+     "percent": 0.5,
+     "rule": "Remote server reached over an unencrypted connection",
+     "severity": "high"
+    },
+    "APL007": {
+     "files": 2,
+     "percent": 0.5,
+     "rule": "Server is granted the filesystem root, a home directory or a whole drive",
+     "severity": "high"
+    },
+    "APL008": {
+     "files": 2,
+     "percent": 0.5,
+     "rule": "Shell or arbitrary command execution is exposed to the agent",
+     "severity": "high"
+    },
+    "APL010": {
+     "files": 5,
+     "percent": 1.1,
+     "rule": "Tool performs destructive, financial or outbound actions",
+     "severity": "medium"
+    },
+    "APL011": {
+     "files": 33,
+     "percent": 7.5,
+     "rule": "Human approval is disabled for high-impact tools",
+     "severity": "high"
+    },
+    "APL015": {
+     "files": 2,
+     "percent": 0.5,
+     "rule": "Tool or server name collision or shadowing",
+     "severity": "medium"
+    },
+    "APL016": {
+     "files": 2,
+     "percent": 0.5,
+     "rule": "Whole environment or broad credentials passed to a server",
+     "severity": "medium"
+    }
+   }
+  },
+  "vscode": {
+   "files": 446,
+   "servers": 753,
+   "any": {
+    "files": 193,
+    "percent": 43.3
+   },
+   "high": {
+    "files": 21,
+    "percent": 4.7
+   },
+   "rules": {
+    "APL001": {
+     "files": 14,
+     "percent": 3.1,
+     "rule": "Plaintext secret in configuration",
+     "severity": "high"
+    },
+    "APL002": {
+     "files": 2,
+     "percent": 0.4,
+     "rule": "High-entropy literal that may be a secret",
+     "severity": "medium"
+    },
+    "APL003": {
+     "files": 178,
+     "percent": 39.9,
+     "rule": "Server package or image is not pinned",
+     "severity": "medium"
+    },
+    "APL004": {
+     "files": 5,
+     "percent": 1.1,
+     "rule": "Container image pinned by tag only",
+     "severity": "low"
+    },
+    "APL006": {
+     "files": 3,
+     "percent": 0.7,
+     "rule": "Remote server reached over an unencrypted connection",
+     "severity": "high"
+    },
+    "APL008": {
+     "files": 4,
+     "percent": 0.9,
+     "rule": "Shell or arbitrary command execution is exposed to the agent",
+     "severity": "high"
+    },
+    "APL010": {
+     "files": 1,
+     "percent": 0.2,
+     "rule": "Tool performs destructive, financial or outbound actions",
+     "severity": "medium"
+    },
+    "APL016": {
+     "files": 7,
+     "percent": 1.6,
+     "rule": "Whole environment or broad credentials passed to a server",
+     "severity": "medium"
+    }
+   }
+  }
+ },
+ "launcher": {
+  "files": 842,
+  "unpinned": 695
+ }
+}
